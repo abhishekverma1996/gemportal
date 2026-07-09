@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @page { size: A4; margin: 24mm; }
+      body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.5; color: #111; }
+      h1 { font-size: 15pt; text-align: center; margin: 0 0 12px; }
+      p { margin: 6px 0; }
+      .logo img { height: 60px; }
+      .signature img { height: 60px; }
+    </style>
+  </head>
+  <body>
+    {% if logo %}
+    <div class="logo"><img src="{{ logo }}" alt="Logo" /></div>
+    {% endif %}
+
+    <h1>Undertaking for Tender - Confirmation of No Relative in Tendering Authority</h1>
+
+    <p>To,</p>
+    <p>Tender Reference No : {{ tender_ref_no }}</p>
+    <p>Name of Work : {{ work_name }}</p>
+
+    <p>
+      I/We, {{ company_name }}, hereby undertake and declare that:
+    </p>
+    <p>
+      I/We have read and understood the tender requirements and conditions, and hereby confirm that I/We meet
+      all the necessary criteria and qualifications for the tender.
+    </p>
+    <p>
+      I/We hereby declare that I/We have no relative(s) in the tendering authority or in any other organization that
+      is involved in the evaluation, selection, or award of this tender.
+    </p>
+    <p>
+      I/We acknowledge that providing false or misleading information in this undertaking may result in disqualification
+      from the tender process, and may lead to legal action against me/us.
+    </p>
+
+    <p>Thanking You,</p>
+    <div class="signature">
+      {% if signature %}<img src="{{ signature }}" alt="Signature" />{% endif %}
+    </div>
+    <p>{{ authorized_person }}</p>
+    <p>{{ designation }}</p>
+    <p>For {{ company_name }}</p>
+    <p>Date: {{ date }}</p>
+  </body>
+</html>

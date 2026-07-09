@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @page { size: A4; margin: 24mm; }
+      body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.5; color: #111; }
+      h1 { font-size: 15pt; text-align: center; margin: 0 0 12px; }
+      p { margin: 6px 0; }
+      .logo img { height: 60px; }
+      .signature img { height: 60px; }
+      .muted { font-size: 10.5pt; }
+    </style>
+  </head>
+  <body>
+    {% if logo %}
+    <div class="logo"><img src="{{ logo }}" alt="Logo" /></div>
+    {% endif %}
+
+    <h1>Land Border Sharing Declaration</h1>
+    <p class="muted">(To be submitted in the bidder's letter head)</p>
+    <p>
+      In-line with Department of Expenditure's (DoE) Public Procurement Division Order vide ref.
+      F.No.6/18/2019-PPD dated 23.07.2020 & 24.7.2020
+    </p>
+    <p>Tender no. {{ tender_ref_no }}</p>
+    <p>
+      "I/ we have read the clauses pertaining to Department of Expenditure's (DoE) Public Procurement Division
+      Order (Public procurement no 1, 2 & 3 vide ref. F.No.6/18/2019-PPD dated 23.07.2020 & 24.7.2020)
+      regarding restrictions on procurement from a bidder of a country which shares a land border with India.
+    </p>
+    <p>
+      I/We hereby certify that I/ we the bidder {{ company_name }} is / are
+    </p>
+    <p>a) Not from such a country and eligible to be considered for this tender.</p>
+    <p>OR</p>
+    <p>
+      b) From such country, has been registered with the competent authority and eligible to be considered for this
+      tender. (Evidence of valid registration by the competent authority shall be attached)
+    </p>
+
+    <p>Thanking You,</p>
+    <div class="signature">
+      {% if signature %}<img src="{{ signature }}" alt="Signature" />{% endif %}
+    </div>
+    <p>{{ authorized_person }}</p>
+    <p>{{ designation }}</p>
+    <p>For {{ company_name }}</p>
+    <p>Date: {{ date }}</p>
+  </body>
+</html>

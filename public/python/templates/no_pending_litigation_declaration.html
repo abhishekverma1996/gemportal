@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @page { size: A4; margin: 24mm; }
+      body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.5; color: #111; }
+      h1 { font-size: 15pt; text-align: center; margin: 0 0 12px; }
+      p { margin: 6px 0; }
+      .logo img { height: 60px; }
+      .signature img { height: 60px; }
+    </style>
+  </head>
+  <body>
+    {% if logo %}
+    <div class="logo"><img src="{{ logo }}" alt="Logo" /></div>
+    {% endif %}
+
+    <h1>Declaration of No Pending Litigation</h1>
+
+    <p>I, {{ authorized_person }}, do hereby solemnly affirm and declare as follows:</p>
+    <p>
+      1. I am the {{ designation }} of the firm/company known as {{ company_name }} having its
+      registered office at {{ company_address|nl2br }}.
+    </p>
+    <p>
+      2. I hereby certify that, as of {{ date }} there are no arbitration or litigation cases pending or initiated
+      against {{ company_name }} in any court, tribunal, or arbitration proceedings.
+    </p>
+    <p>
+      3. I further declare that there are no legal disputes, claims, or controversies that could potentially lead to
+      arbitration or litigation against {{ company_name }}.
+    </p>
+    <p>
+      4. I understand the importance of providing accurate and truthful information, and I affirm that the
+      statements made in this affidavit are true and correct to the best of my knowledge, information, and
+      belief.
+    </p>
+    <p>
+      5. I undertake to promptly inform the relevant parties involved in any project or contract in the event that
+      any arbitration or litigation case is initiated against {{ company_name }}.
+    </p>
+    <p>
+      6. I understand that any false statement in this affidavit may lead to legal consequences, and I am making
+      this affidavit in good faith.
+    </p>
+    <p>7. This affidavit is executed on {{ date }}.</p>
+
+    <p>Thanking You,</p>
+    <div class="signature">
+      {% if signature %}<img src="{{ signature }}" alt="Signature" />{% endif %}
+    </div>
+    <p>{{ authorized_person }}</p>
+    <p>{{ designation }}</p>
+    <p>For {{ company_name }}</p>
+    <p>Date: {{ date }}</p>
+  </body>
+</html>

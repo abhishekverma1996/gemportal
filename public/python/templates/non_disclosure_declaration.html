@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @page { size: A4; margin: 24mm; }
+      body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.5; color: #111; }
+      h1 { font-size: 15pt; text-align: center; margin: 0 0 12px; }
+      p { margin: 6px 0; }
+      .logo img { height: 60px; }
+      .signature img { height: 60px; }
+    </style>
+  </head>
+  <body>
+    {% if logo %}
+    <div class="logo"><img src="{{ logo }}" alt="Logo" /></div>
+    {% endif %}
+
+    <p>Date:- {{ date }}</p>
+    <h1>NON-DISCLOSURE DECLARATION</h1>
+
+    <p>To,</p>
+    <p>{{ authority_name }}</p>
+    <p>{{ authority_address|nl2br }}</p>
+
+    <p><strong>Subject:</strong> NON-DISCLOSURE DECLARATION</p>
+    <p>
+      I/We, the undersigned, on behalf of {{ company_name }}, having our registered office at
+      {{ company_address|nl2br }}, hereby declare that we fully understand and acknowledge that in the course of our
+      participation in the above-referenced tender, we may gain access to confidential and proprietary information,
+      including but not limited to technical specifications, financial details, project documents, evaluation criteria,
+      or other sensitive information (collectively referred to as "Confidential Information").
+    </p>
+    <p>We hereby undertake and agree to the following:</p>
+    <p>
+      We shall keep all such Confidential Information strictly confidential and shall not disclose, reproduce, or
+      distribute it in any form to any third party without the prior written consent of the procuring entity.
+    </p>
+    <p>
+      We shall use the Confidential Information solely for the purpose of preparing and submitting our tender offer.
+    </p>
+    <p>
+      We shall ensure that all personnel or representatives involved in the tender process on our behalf are made
+      aware of and agree to comply with the terms of this declaration.
+    </p>
+    <p>
+      This declaration shall remain valid and binding throughout the tender process and, if we are not the successful
+      bidder, shall remain in force for a period of starting from the tender closing date. We acknowledge that a
+      breach of this declaration may result in disqualification from the tender process and/or legal action as deemed
+      appropriate by the procuring entity.
+    </p>
+    <p>
+      This declaration is made in good faith and is duly authorized by the undersigned representative of the bidder.
+    </p>
+
+    <p>Thanking You,</p>
+    <div class="signature">
+      {% if signature %}<img src="{{ signature }}" alt="Signature" />{% endif %}
+    </div>
+    <p>{{ authorized_person }}</p>
+    <p>{{ designation }}</p>
+    <p>For {{ company_name }}</p>
+    <p>Date: {{ date }}</p>
+  </body>
+</html>

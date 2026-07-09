@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @page { size: A4; margin: 24mm; }
+      body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.5; color: #111; }
+      h1 { font-size: 15pt; text-align: center; margin: 0 0 12px; }
+      p { margin: 6px 0; }
+      .logo img { height: 60px; }
+      .signature img { height: 60px; }
+    </style>
+  </head>
+  <body>
+    {% if logo %}
+    <div class="logo"><img src="{{ logo }}" alt="Logo" /></div>
+    {% endif %}
+
+    <p>Date:- {{ date }}</p>
+    <h1>DECLARATION OF NON-BANKRUPTCY</h1>
+
+    <p>To,</p>
+    <p>{{ authority_name }}</p>
+    <p>{{ authority_address|nl2br }}</p>
+
+    <p><strong>Subject:</strong> Declaration of Non-Bankruptcy</p>
+
+    <p>
+      I/We, the undersigned, {{ company_name }} having our registered office at {{ company_address|nl2br }}, do
+      hereby solemnly declare and affirm that:
+    </p>
+    <p><strong>Non-Bankruptcy Status:</strong></p>
+    <p>
+      As of the date of this declaration, {{ company_name }} is not bankrupt, insolvent, or undergoing
+      any bankruptcy, insolvency, or liquidation proceedings under any applicable laws.
+    </p>
+    <p><strong>Legal Compliance:</strong></p>
+    <p>
+      {{ company_name }} is not subject to any court proceedings, creditor arrangements, or similar
+      legal actions that may affect our financial standing or ability to fulfill contractual obligations.
+    </p>
+    <p><strong>Truthfulness and Accuracy:</strong></p>
+    <p>
+      This declaration is made in full honesty, and I/we understand that any false statement or misrepresentation
+      may lead to disqualification from the bidding process and legal consequences.
+    </p>
+    <p>
+      I/We make this declaration with full understanding and acknowledge that it may be used as evidence of our
+      eligibility to participate in the bidding process.
+    </p>
+    <p>Signed on this {{ date }} at {{ place }}.</p>
+
+    <p>Thanking You,</p>
+    <div class="signature">
+      {% if signature %}<img src="{{ signature }}" alt="Signature" />{% endif %}
+    </div>
+    <p>{{ authorized_person }}</p>
+    <p>{{ designation }}</p>
+    <p>For {{ company_name }}</p>
+    <p>Date: {{ date }}</p>
+  </body>
+</html>

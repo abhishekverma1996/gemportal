@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @page { size: A4; margin: 24mm; }
+      body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.5; color: #111; }
+      h1 { font-size: 15pt; text-align: center; margin: 0 0 12px; }
+      p { margin: 6px 0; }
+      .logo img { height: 60px; }
+      .signature img { height: 60px; }
+    </style>
+  </head>
+  <body>
+    {% if logo %}
+    <div class="logo"><img src="{{ logo }}" alt="Logo" /></div>
+    {% endif %}
+
+    <h1>POWER OF ATTORNEY</h1>
+
+    <p>
+      KNOW ALL MEN BY THESE PRESENTS, that we {{ company_name }}, a company/organization duly organized and
+      existing under the laws of India, with its principal office at {{ company_address|nl2br }}, do hereby constitute,
+      appoint and authorize Mr./Ms. {{ authorized_person }}, who is presently employed with us and holding the
+      position of {{ designation }}, as our attorney-in-fact, to act for us and in our name, place and stead, with
+      respect to the following matters:
+    </p>
+    <p>
+      To provide information and responses to {{ authority_name }}, and to attend meetings and negotiations with
+      {{ authority_name }} and any other third parties relating to the bid.
+    </p>
+    <p>
+      To receive notices, letters and other communications from {{ authority_name }} and to represent us in all matters
+      concerning the tender for the said work.
+    </p>
+    <p>
+      We hereby agree to ratify and confirm all acts, deeds and things lawfully done by our said attorney pursuant
+      to this Power of Attorney and that all acts, deeds and things done by our aforesaid attorney shall and shall
+      always be deemed to have been done by us.
+    </p>
+    <p>
+      This Power of Attorney shall be valid and effective from the date of execution and shall continue until
+      the completion of the said work or until revoked by us in writing.
+    </p>
+    <p>IN WITNESS WHEREOF, we have executed this Power of Attorney on the {{ date }}.</p>
+
+    <p>Thanking You,</p>
+    <div class="signature">
+      {% if signature %}<img src="{{ signature }}" alt="Signature" />{% endif %}
+    </div>
+    <p>{{ authorized_person }}</p>
+    <p>{{ designation }}</p>
+    <p>For {{ company_name }}</p>
+    <p>Date: {{ date }}</p>
+  </body>
+</html>

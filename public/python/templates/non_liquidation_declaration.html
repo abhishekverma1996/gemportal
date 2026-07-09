@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @page { size: A4; margin: 24mm; }
+      body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.5; color: #111; }
+      h1 { font-size: 15pt; text-align: center; margin: 0 0 12px; }
+      p { margin: 6px 0; }
+      .logo img { height: 60px; }
+      .signature img { height: 60px; }
+    </style>
+  </head>
+  <body>
+    {% if logo %}
+    <div class="logo"><img src="{{ logo }}" alt="Logo" /></div>
+    {% endif %}
+
+    <h1>NON LIQUIDATION DECLARATION</h1>
+
+    <p>To,</p>
+    <p>{{ authority_name }}</p>
+    <p>{{ authority_address|nl2br }}</p>
+
+    <p><strong>SUBJECT:</strong> NON LIQUIDATION DECLARATION</p>
+    <p>
+      This is to certify that {{ company_name }} having its registered office at {{ company_address|nl2br }} has never
+      been under liquidation / De-registered / debarred / suspended by any Government department / Public Sector
+      Undertaking / Private Sector / or any other agency for which we have Executed / Undertaken the works /
+      Services.
+    </p>
+    <p>Kindly accept this declaration.</p>
+
+    <p>Thanking You,</p>
+    <div class="signature">
+      {% if signature %}<img src="{{ signature }}" alt="Signature" />{% endif %}
+    </div>
+    <p>{{ authorized_person }}</p>
+    <p>{{ designation }}</p>
+    <p>For {{ company_name }}</p>
+    <p>Date: {{ date }}</p>
+  </body>
+</html>

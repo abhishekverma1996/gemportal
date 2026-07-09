@@ -1,0 +1,587 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================= */
+/* BASE LAYER */
+/* ============================= */
+
+@layer base {
+  :root {
+    /* Default theme (light) - Core variables in HSL format */
+    --background: 210 20% 99%; /* Lighter background */
+    --foreground: 222 47% 8%; /* Slightly darker text for better readability */
+    --card: 0 0% 100%; /* Pure white cards */
+    --card-foreground: 222 47% 8%; /* Consistent text */
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 20% 96%; /* More distinct secondary */
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 16% 94%; /* Better contrast */
+    --muted-foreground: 215 20% 35%; /* More readable muted text */
+    --accent: 210 20% 98%;
+    --accent-foreground: 222 47% 11%;
+    --border: 210 16% 90%; /* More visible border */
+    --input: 210 16% 90%;
+    --ring: 221 83% 53%;
+    --success: 142 76% 36%;
+    --warning: 38 92% 50%;
+    --destructive: 0 84% 60%;
+    
+    /* Extended theme variables for better coverage */
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 221 83% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 96%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 210 16% 90%;
+    --sidebar-ring: 221 83% 53%;
+    
+    /* Chart colors */
+    --chart-1: 221 83% 53%;
+    --chart-2: 142 76% 36%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 270 80% 60%;
+    --chart-5: 0 84% 60%;
+    
+    /* Legacy variables for backward compatibility */
+    --bg: var(--background);
+    --text: var(--foreground);
+    
+    /* Radius */
+    --radius: 0.5rem;
+    
+    /* Font size */
+    --font-size: 16px;
+  }
+
+  [data-theme="dark"] {
+    /* Core theme variables in HSL format */
+    --background: 222 28% 8%; /* Deeper background */
+    --foreground: 210 20% 98%; /* Crisp text */
+    --card: 222 20% 12%; /* Slightly lighter than background for cards */
+    --card-foreground: 210 20% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 27% 20%; /* More distinct secondary */
+    --secondary-foreground: 210 16% 89%;
+    --muted: 222 15% 15%; /* Deeper muted tone */
+    --muted-foreground: 213 27% 58%;
+    --accent: 215 20% 15%; /* Better contrast with background */
+    --accent-foreground: 210 16% 89%;
+    --border: 215 20% 25%; /* Visible but subtle borders */
+    --input: 215 20% 25%;
+    --ring: 217 91% 60%;
+    --success: 142 76% 36%;
+    --warning: 38 92% 50%;
+    --destructive: 0 84% 60%;
+    
+    /* Extended theme variables for better coverage */
+    --popover: 222 20% 12%;
+    --popover-foreground: 210 20% 98%;
+    --sidebar: 222 28% 6%; /* Deepest sidebar */
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 20% 15%;
+    --sidebar-accent-foreground: 210 16% 89%;
+    --sidebar-border: 215 20% 25%;
+    --sidebar-ring: 217 91% 60%;
+    
+    /* Chart colors */
+    --chart-1: 217 91% 60%;
+    --chart-2: 142 76% 36%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 270 80% 60%;
+    --chart-5: 0 84% 60%;
+    
+    /* Legacy variables for backward compatibility */
+    --bg: var(--background);
+    --text: var(--foreground);
+  }
+
+  [data-theme="ocean"] {
+    --background: 199 76% 96%;
+    --foreground: 198 70% 24%;
+    --card: 0 0% 100%;
+    --card-foreground: 198 70% 24%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 199 82% 85%;
+    --secondary-foreground: 198 70% 24%;
+    --muted: 199 82% 85%;
+    --muted-foreground: 195 74% 35%;
+    --accent: 198 100% 97%;
+    --accent-foreground: 198 70% 24%;
+    --border: 199 82% 85%;
+    --input: 199 82% 85%;
+    --ring: 199 89% 48%;
+    --success: 142 76% 36%;
+    --warning: 38 92% 50%;
+    --destructive: 0 84% 60%;
+    
+    /* Extended theme variables */
+    --popover: 0 0% 100%;
+    --popover-foreground: 198 70% 24%;
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 198 70% 24%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 199 82% 85%;
+    --sidebar-accent-foreground: 198 70% 24%;
+    --sidebar-border: 199 82% 85%;
+    --sidebar-ring: 199 89% 48%;
+    
+    /* Chart colors */
+    --chart-1: 199 89% 48%;
+    --chart-2: 184 80% 50%;
+    --chart-3: 198 87% 58%;
+    --chart-4: 199 76% 72%;
+    --chart-5: 199 89% 85%;
+    
+    /* Legacy variables for backward compatibility */
+    --bg: var(--background);
+    --text: var(--foreground);
+  }
+
+  [data-theme="forest"] {
+    --background: 142 80% 96%;
+    --foreground: 158 70% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 158 70% 14%;
+    --primary: 158 85% 35%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 150 80% 81%;
+    --secondary-foreground: 158 70% 14%;
+    --muted: 150 80% 81%;
+    --muted-foreground: 155 75% 22%;
+    --accent: 141 100% 97%;
+    --accent-foreground: 158 70% 14%;
+    --border: 150 80% 81%;
+    --input: 150 80% 81%;
+    --ring: 158 85% 35%;
+    --success: 142 76% 36%;
+    --warning: 38 92% 50%;
+    --destructive: 0 84% 60%;
+    
+    /* Extended theme variables */
+    --popover: 0 0% 100%;
+    --popover-foreground: 158 70% 14%;
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 158 70% 14%;
+    --sidebar-primary: 158 85% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 150 80% 81%;
+    --sidebar-accent-foreground: 158 70% 14%;
+    --sidebar-border: 150 80% 81%;
+    --sidebar-ring: 158 85% 35%;
+    
+    /* Chart colors */
+    --chart-1: 158 85% 35%;
+    --chart-2: 142 76% 36%;
+    --chart-3: 155 70% 48%;
+    --chart-4: 150 75% 72%;
+    --chart-5: 150 80% 81%;
+    
+    /* Legacy variables for backward compatibility */
+    --bg: var(--background);
+    --text: var(--foreground);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased transition-colors duration-300;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: var(--font-size, 16px);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+/* ============================= */
+/* COMPONENTS LAYER */
+/* ============================= */
+
+@layer components {
+
+  .stats-card {
+    @apply bg-card rounded-xl border shadow-sm p-6 transition-all duration-200;
+  }
+
+  .stats-card:hover {
+    @apply shadow-md;
+    border-color: hsl(var(--primary) / 0.2);
+  }
+
+  .stats-card-value {
+    @apply text-3xl font-bold;
+  }
+
+  .stats-card-label {
+    @apply text-sm text-muted-foreground mt-1;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg transition-colors;
+  }
+
+  .nav-item-active {
+    @apply bg-primary/10 text-primary;
+  }
+
+  .nav-item:hover {
+    @apply bg-muted;
+  }
+
+  .search-input {
+    @apply flex h-10 w-full rounded-lg border bg-card px-4 py-2 text-sm 
+           placeholder:text-muted-foreground 
+           focus-visible:outline-none focus-visible:ring-2 
+           focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+
+  /* Professional Analytics Table Styles */
+  .analytics-card {
+    @apply bg-card rounded-xl border shadow-sm overflow-hidden;
+  }
+  
+  .analytics-table {
+    @apply w-full border-collapse;
+  }
+  
+  .analytics-table thead {
+    @apply sticky top-0 z-10 bg-card;
+  }
+  
+  .analytics-table th {
+    @apply px-6 py-4 text-left text-sm font-semibold text-foreground;
+  }
+  
+  .analytics-table th:hover {
+    @apply bg-accent;
+  }
+  
+  .analytics-table td {
+    @apply px-6 py-4 text-sm;
+  }
+  
+  .analytics-table tbody tr {
+    @apply transition-colors border border-border rounded-lg;
+  }
+  
+  .analytics-table tbody tr:hover {
+    @apply bg-accent;
+  }
+  
+  .analytics-table tbody tr:not(:last-child) {
+    @apply mb-2;
+  }
+  
+  /* Detail Section Styles */
+  .detail-section-card {
+    @apply bg-card rounded-lg border border-border p-6 shadow-sm;
+  }
+  
+  .detail-section-card-primary {
+    @apply bg-card rounded-lg border border-border p-6 shadow-sm;
+  }
+  
+  .detail-section-card-secondary {
+    @apply bg-card rounded-lg border border-border p-5 shadow-sm;
+  }
+  
+  .detail-section-title {
+    @apply text-base font-semibold text-foreground mb-4 pb-2 border-b;
+  }
+  
+  .detail-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-8;
+  }
+  
+  .detail-item-row {
+    @apply flex justify-between items-start py-3;
+  }
+  
+  .detail-label {
+    @apply text-sm font-medium text-muted-foreground;
+  }
+  
+  .detail-value {
+    @apply text-sm text-foreground text-right font-medium;
+  }
+  
+  /* Badge Styles */
+  .score-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+  
+  .score-high {
+    @apply bg-success/10 text-success;
+  }
+  
+  .score-medium {
+    @apply bg-warning/10 text-warning;
+  }
+  
+  .score-low {
+    @apply bg-destructive/10 text-destructive;
+  }
+  
+  .status-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+  
+  .status-verified {
+    @apply bg-success/10 text-success;
+  }
+  
+  .status-pending {
+    @apply bg-warning/10 text-warning;
+  }
+  
+  .status-default {
+    @apply bg-muted text-muted-foreground;
+  }
+  
+  /* Filter Card Styles */
+  .filter-card {
+    @apply bg-card rounded-xl border p-4 shadow-sm;
+  }
+  
+  .filter-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3;
+  }
+  
+  .filter-select {
+    @apply w-full px-3 py-2 border border-input rounded-lg bg-background text-sm
+           focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent
+           transition-colors;
+  }
+  
+  .filter-toggle {
+    @apply flex items-center space-x-2 pt-2;
+  }
+  
+  /* Page Header Styles */
+  .page-header-card {
+    @apply flex justify-between items-start mb-6;
+  }
+  
+  .records-badge {
+    @apply inline-flex flex-col items-end;
+  }
+  
+  .records-count {
+    @apply text-2xl font-bold text-primary;
+  }
+  
+  .records-label {
+    @apply text-xs text-muted-foreground mt-1;
+  }
+  
+  /* Document Viewer Modal Styles */
+  .document-viewer-overlay {
+    @apply fixed inset-0 flex items-start justify-center p-4 pt-8;
+    z-index: 220;
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+  
+  .document-viewer-modal {
+    @apply bg-card rounded-xl shadow-2xl flex flex-col max-w-6xl w-full h-[92vh] max-h-[92vh];
+  }
+  
+  .document-viewer-header {
+    @apply flex items-center justify-between p-4 border-b;
+    background-color: hsl(var(--muted) / 0.3);
+  }
+  
+  .document-viewer-content {
+    @apply flex-1 min-h-0 overflow-auto;
+  }
+  
+  .document-viewer-iframe {
+    @apply w-full h-full min-h-[70vh] border-0;
+  }
+  
+  .pdf-container {
+    @apply flex justify-center;
+  }
+  
+  .pdf-container {
+    @apply flex justify-center;
+  }
+  
+  .pdf-container canvas {
+    @apply shadow-lg max-w-full h-auto;
+  }
+  
+  .document-viewer-error {
+    @apply flex items-center justify-center h-full text-center p-8;
+  }
+  
+  .download-button {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg transition-colors;
+  }
+  
+  .download-button:hover {
+    background-color: hsl(var(--primary) / 0.9);
+  }
+  
+  .close-button {
+    @apply p-2 rounded-lg transition-colors;
+  }
+  
+  .close-button:hover {
+    @apply bg-accent;
+  }
+  
+  @keyframes expand-detail {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-expand-detail {
+    animation: expand-detail 0.3s ease-out forwards;
+  }
+  
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  /* Theme-aware utility classes */
+  .bg-theme-surface {
+    background-color: var(--theme-card);
+  }
+  
+  .border-theme-divider {
+    border-color: var(--theme-border);
+  }
+  
+  .text-theme-text {
+    color: var(--theme-foreground);
+  }
+  
+  .text-theme-subtle {
+    color: var(--theme-muted-foreground);
+  }
+  
+  /* Additional theme utility classes */
+  .bg-success\/10 {
+    background-color: hsl(var(--success) / 0.1);
+  }
+  
+  .text-success {
+    color: hsl(var(--success));
+  }
+  
+  .bg-warning\/10 {
+    background-color: hsl(var(--warning) / 0.1);
+  }
+  
+  .text-warning {
+    color: hsl(var(--warning));
+  }
+  
+  .bg-destructive\/10 {
+    background-color: hsl(var(--destructive) / 0.1);
+  }
+  
+  .text-destructive {
+    color: hsl(var(--destructive));
+  }
+  
+  .hover\:border-primary:hover {
+    border-color: hsl(var(--primary));
+  }
+  
+  .hover\:shadow-muted:hover {
+    --tw-shadow-color: hsl(var(--muted));
+  }
+  
+  /* Additional theme utility classes for status colors */
+  .bg-primary\/5 {
+    background-color: hsl(var(--primary) / 0.05);
+  }
+  
+  .bg-primary\/10 {
+    background-color: hsl(var(--primary) / 0.1);
+  }
+  
+  .bg-primary\/20 {
+    background-color: hsl(var(--primary) / 0.2);
+  }
+  
+  .bg-success\/5 {
+    background-color: hsl(var(--success) / 0.05);
+  }
+  
+  .bg-warning\/5 {
+    background-color: hsl(var(--warning) / 0.05);
+  }
+  
+  .bg-destructive\/5 {
+    background-color: hsl(var(--destructive) / 0.05);
+  }
+  
+  .text-primary {
+    color: hsl(var(--primary));
+  }
+  
+  .text-primary-foreground {
+    color: hsl(var(--primary-foreground));
+  }
+  
+  .border-primary {
+    border-color: hsl(var(--primary));
+  }
+  
+  .border-primary\/20 {
+    border-color: hsl(var(--primary) / 0.2);
+  }
+  
+  .hover\:bg-primary\/90:hover {
+    background-color: hsl(var(--primary) / 0.9);
+  }
+  
+  .hover\:text-primary:hover {
+    color: hsl(var(--primary));
+  }
+  
+  .hover\:border-border:hover {
+    border-color: hsl(var(--border));
+  }
+  
+  .hover\:shadow-muted:hover {
+    --tw-shadow-color: hsl(var(--muted));
+  }
+  
+  .transition-theme {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+}

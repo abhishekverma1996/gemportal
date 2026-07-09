@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @page { size: A4; margin: 24mm; }
+      body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.5; color: #111; }
+      h1 { font-size: 15pt; text-align: center; margin: 0 0 12px; }
+      p { margin: 6px 0; }
+      .logo img { height: 60px; }
+      .signature img { height: 60px; }
+      .muted { font-size: 10.5pt; text-align: center; }
+    </style>
+  </head>
+  <body>
+    {% if logo %}
+    <div class="logo"><img src="{{ logo }}" alt="Logo" /></div>
+    {% endif %}
+
+    <h1>Tender Acceptance Undertaking</h1>
+    <p class="muted">(To be submitted on letterhead of tenderer)</p>
+
+    <p>To,</p>
+    <p>{{ authority_name }}</p>
+    <p>{{ authority_address|nl2br }}</p>
+
+    <p>Tender Ref No.: {{ tender_ref_no }} Date: {{ tender_date }}</p>
+    <p>Name of work/services: {{ work_name }}</p>
+
+    <p>Dear Sir/Madam,</p>
+    <p>1. I/We have downloaded/obtained the tender documents for the above-mentioned tender work.</p>
+    <p>
+      2. I/We hereby certified that I/We have read the entire terms and conditions of the tender documents
+      including all Annexure/schedule etc. which form the part of the contract/agreement and I/we shall abide
+      here by the terms, conditions and clauses contained therein.
+    </p>
+    <p>
+      3. The corrigendum's issue from time to time by your center to have also been taken into consideration,
+      while submitting this acceptance letter.
+    </p>
+    <p>
+      4. I/We hereby unconditionally accept the tender conditions of above-mentioned tender document/corrigendum
+      in its totality/entirety.
+    </p>
+    <p>
+      5. I/We certified that all information furnish by our firm is true and correct and, in the event, that the
+      information is found to be incorrect/untrue or found violated then your center shall without giving any
+      notice or reason therefor or summarily reject the bid or terminate the contract.
+    </p>
+
+    <p>Thanking You,</p>
+    <div class="signature">
+      {% if signature %}<img src="{{ signature }}" alt="Signature" />{% endif %}
+    </div>
+    <p>{{ authorized_person }}</p>
+    <p>{{ designation }}</p>
+    <p>For {{ company_name }}</p>
+    <p>Date: {{ date }}</p>
+  </body>
+</html>

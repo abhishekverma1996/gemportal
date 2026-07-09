@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @page { size: A4; margin: 24mm; }
+      body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.5; color: #111; }
+      h1 { font-size: 14pt; margin: 0 0 8px; }
+      p { margin: 6px 0; }
+      .logo img { height: 60px; }
+      .signature img { height: 60px; }
+    </style>
+  </head>
+  <body>
+    {% if logo %}
+    <div class="logo"><img src="{{ logo }}" alt="Logo" /></div>
+    {% endif %}
+
+    <p><strong>Subject:</strong> Undertaking regarding acceptance of minimum wage policy</p>
+
+    <p>To,</p>
+    <p>{{ authority_name }}</p>
+    <p>{{ authority_address|nl2br }}</p>
+
+    <p>
+      It is hereby confirmed that we have fully complied with all the provisions of all Labour and Industrial Laws
+      as applicable to the workers engaged by us for the above work and we have also paid them wages not less
+      than the minimum wages under the relevant laws.
+    </p>
+
+    <p>Thanking You,</p>
+    <div class="signature">
+      {% if signature %}<img src="{{ signature }}" alt="Signature" />{% endif %}
+    </div>
+    <p>{{ authorized_person }}</p>
+    <p>{{ designation }}</p>
+    <p>For {{ company_name }}</p>
+    <p>Date: {{ date }}</p>
+  </body>
+</html>

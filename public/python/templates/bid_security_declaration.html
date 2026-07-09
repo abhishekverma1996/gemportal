@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @page { size: A4; margin: 24mm; }
+      body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.5; color: #111; }
+      h1 { font-size: 15pt; text-align: center; margin: 0 0 8px; }
+      p { margin: 6px 0; }
+      .logo img { height: 60px; }
+      .signature img { height: 60px; }
+      .muted { font-size: 10.5pt; text-align: center; }
+    </style>
+  </head>
+  <body>
+    {% if logo %}
+    <div class="logo"><img src="{{ logo }}" alt="Logo" /></div>
+    {% endif %}
+
+    <p>Date:- {{ date }}</p>
+    <h1>Bid Security Declaration</h1>
+    <p class="muted">(On Bidders' Letter Head)</p>
+
+    <p>
+      I /We, the authorized signatory of M/s {{ company_name }}, participating in the subject
+      Tender No: {{ tender_ref_no }} for the job of {{ work_name }}, do hereby declare that in the event:
+    </p>
+
+    <p>I / We withdraw / modify our bid during the period of bid validity</p>
+    <p>OR</p>
+    <p>
+      I/We commit any other breach of tender conditions/ contract which would have otherwise attracted
+      forfeiture of EMD
+    </p>
+    <p>OR</p>
+    <p>
+      I / We fail to / refuse to initiate the execution of the awarded Contract as per the terms of the Contract
+    </p>
+    <p>
+      then I / We could be suspended from being eligible for bidding / award of all future tender(s) for a period
+      as applicable per the Incident Management Policy of GeM.
+    </p>
+
+    <p>Thanking You,</p>
+    <div class="signature">
+      {% if signature %}<img src="{{ signature }}" alt="Signature" />{% endif %}
+    </div>
+    <p>{{ authorized_person }}</p>
+    <p>{{ designation }}</p>
+    <p>For {{ company_name }}</p>
+    <p>Date: {{ date }}</p>
+  </body>
+</html>
